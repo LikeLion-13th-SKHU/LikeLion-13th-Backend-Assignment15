@@ -1,0 +1,44 @@
+spring:
+  profiles:
+    active: prod
+
+  datasource:
+    url: ${spring.datasource.url}
+    username: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: zinni2250@gmail.com
+    password: qxweotyezvduyswc
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+jwt:
+  secret: ${jwt.secret}
+  access-token-validity-in-milliseconds: 3600000
+
+kakao:
+  client-id: ${kakao.client-id}
+  client-secret: ${kakao.client-secret}
+  redirect-uri: ${kakao.redirect-uri}
+  token-url: https://kauth.kakao.com/oauth/token
+  user-info-url: https://kapi.kakao.com/v2/user/me
+
+token:
+  expire:
+    time: 1800000
